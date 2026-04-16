@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى ريما ❤️</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+        }
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            max-width: 450px;
+            width: 90%;
+            z-index: 10;
+            border: 2px solid #f06292;
+        }
+        #passwordArea input {
+            padding: 12px;
+            border: 2px solid #f06292;
+            border-radius: 12px;
+            outline: none;
+            width: 80%;
+            margin-bottom: 20px;
+            font-size: 16px;
+            text-align: center;
+        }
+        button {
+            background-color: #d81b60;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+        button:hover { background-color: #ad1457; transform: scale(1.05); }
+        #content { display: none; }
+        
+        /* تنسيق الصور */
+        .photo-gallery {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .photo-frame {
+            width: 100%;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 3px solid #fff;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .photo-frame img {
+            width: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        h1 { color: #d81b60; font-size: 26px; margin: 15px 0; }
+        p { color: #444; line-height: 1.8; font-size: 18px; }
+        
+        /* قلوب متحركة */
+        .heart {
+            position: absolute;
+            color: #f06292;
+            animation: float 5s infinite linear;
+            opacity: 0.6;
+            user-select: none;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="heartsContainer"></div>
+
+    <div id="passwordArea" class="container">
+        <h2 style="color: #d81b60;">مفاجأة لريما ❤️</h2>
+        <p>أدخلي كلمة السر للرؤية</p>
+        <input type="password" id="passInput" placeholder="كلمة السر...">
+        <br>
+        <button onclick="checkPassword()">افتحي القلب ✨</button>
+    </div>
+
+    <div id="content" class="container">
+        <div class="photo-gallery">
+            <div class="photo-frame">
+                <img src="https://i.ibb.co/vzB7K8C/image1.jpg" alt="ريما">
+            </div>
+            <div class="photo-frame">
+                <img src="https://i.ibb.co/m0XpXpX/image2.jpg" alt="مع ريما">
+            </div>
+        </div>
+
+        <h1>ريما.. بحبك شديد ❤️</h1>
+        <p>شكراً لأنك معاي، وان شاء الله نكون مع بعض طوالي يا أغلى زولة في الدنيا.</p>
+        
+        <div style="margin-top: 20px; background: #fce4ec; padding: 10px; border-radius: 15px;">
+            <span style="display: block; margin-bottom: 5px; font-size: 14px; color: #d81b60;">🎵 Raindance - Dave ft. Tems</span>
+            <audio id="loveSong" controls style="width: 100%;">
+                <source src="Dave - Raindance.mp3" type="audio/mpeg">
+                متصفحك لا يدعم تشغيل الصوت.
+            </audio>
+        </div>
+    </div>
+
+    <script>
+        function checkPassword() {
+            var pass = document.getElementById("passInput").value;
+            // كلمة السر هي: ريما2024 (تقدر تغيرها هنا)
+            if (pass === "ريما2024") { 
+                document.getElementById("passwordArea").style.display = "none";
+                document.getElementById("content").style.display = "block";
+                document.getElementById("loveSong").play(); // تشغيل الأغنية تلقائياً عند الدخول
+            } else {
+                alert("كلمة السر خطأ.. حاولي مرة ثانية يا ريما");
+            }
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+            heart.style.animationDuration = Math.random() * 3 + 4 + 's';
+            document.getElementById('heartsContainer').appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 6000);
+        }
+        setInterval(createHeart, 400);
+    </script>
+</body>
+</html>
